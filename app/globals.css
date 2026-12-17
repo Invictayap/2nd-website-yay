@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — cozy pastel pixel palette                           */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-cream: #ffe9d6;
+  --color-blush: #ffc2d1;
+  --color-pink: #ff8fa3;
+  --color-lavender: #b9a7e0;
+  --color-plum: #4a3b5c;
+  --color-cloud: #fff8f0;
+  --color-wood: #8b5e3c;
+  --color-mint: #7bc47f;
+  --color-sun: #ffd97d;
+  --color-night: #1b1226;
+
+  --shadow-pixel: 6px 6px 0 0 #4a3b5c;
+  --shadow-pixel-sm: 3px 3px 0 0 #4a3b5c;
+}
+
+/* Fonts are injected by next/font in app/layout.tsx. `inline` makes the
+   font utilities emit the variables directly. */
+@theme inline {
+  --font-pixel: var(--font-press-start);
+  --font-body: var(--font-nunito);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+body {
+  background-color: var(--color-cream);
+  color: var(--color-plum);
+}
+
+/* Subtle pixel-grid paper pattern behind the room. */
+.room-backdrop {
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(to right, rgb(74 59 92 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(74 59 92 / 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Room scene interactions                                             */
+/* ------------------------------------------------------------------ */
+.scene-object {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  transform-origin: center bottom;
+  transition: filter 120ms steps(2, end);
+}
+
+.scene-hotspot:hover .scene-object,
+.scene-hotspot:focus-visible .scene-object {
+  animation: object-bob 0.6s steps(2, end) infinite;
+  filter: drop-shadow(0 0 6px rgb(255 217 125 / 0.95));
+}
+
+.scene-hotspot:focus-visible {
+  outline: 4px solid var(--color-lavender);
+  outline-offset: 4px;
+}
+
+/* Pixel label above each object; fades in on hover / keyboard focus. */
+.hotspot-label {
+  opacity: 0;
+  transition: opacity 120ms steps(2, end) 60ms;
+}
+
+.scene-hotspot:hover .hotspot-label,
+.scene-hotspot:focus-visible .hotspot-label {
+  opacity: 1;
+}
+
+@keyframes object-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Panels                                                              */
+/* ------------------------------------------------------------------ */
+.panel-pop {
+  animation: panel-pop 180ms steps(3, end) both;
+}
+
+@keyframes panel-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Decor                                                               */
+/* ------------------------------------------------------------------ */
+.twinkle {
+  animation: twinkle 2.4s steps(2, end) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: no bobbing, no twinkling, no pop                    */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
